@@ -32,6 +32,7 @@ Vite outputs the deployable site to `dist/`.
 - Create, edit, preview, search and favourite lyrics
 - Collections and tags
 - Import TXT, Markdown, JSON, HTML, CSV and ZIP archives containing supported files
+- Dedicated RapPad migration flow using RapPad's own export, with a review step and duplicate detection
 - Duplicate detection using title + normalized lyric content
 - Export ZIP (individual TXT files, Markdown archive and JSON backup)
 - Export standalone JSON and Markdown
@@ -39,7 +40,7 @@ Vite outputs the deployable site to `dist/`.
 
 ## RapPad import
 
-Rap Vault does not log in to RapPad, scrape pages, or bypass access controls. Use any official RapPad export or account-data export available to you, then import the downloaded files. RapPad-specific formats may need a sample export to map their fields correctly.
+Rap Vault does not log in to RapPad, scrape pages, or bypass access controls. Use RapPad's official account export, then choose the downloaded file from **Import & backup → RapPad Migration**. Rap Vault previews detected lyrics and duplicates before importing. It accepts supported TXT, Markdown, JSON, HTML, CSV and ZIP files. RapPad's public site advertises one-click lyric export, but its exact archive schema is not publicly documented; metadata mapping is therefore best-effort until verified against a real export sample. Rap Vault never asks for RapPad credentials or scrapes the site.
 
 ## Privacy and storage
 

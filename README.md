@@ -2,6 +2,13 @@
 
 A dark, local-first lyric library for importing, organising, searching, previewing and exporting your writing.
 
+## Project structure
+
+- `index.html` — application shell and dialogs
+- `src/style.css` — dark studio interface
+- `src/main.js` — lyric library, import, search and export logic
+- `package.json` — Vite and bundled ZIP dependency
+
 ## Run locally
 
 Requirements: Node.js 18+

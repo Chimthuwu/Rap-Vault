@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="A private, local-first home for your lyrics.">
+  <title>Rap Vault — Your words. Your archive.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Rap Vault home">
+        <span class="brand-mark"><i data-lucide="audio-lines"></i></span>
+        <span><b>RAP<span>VAULT</span></b><small>YOUR WORDS. YOUR ARCHIVE.</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="all"><i data-lucide="library"></i><span>All lyrics</span><em id="count-all">0</em></button>
+        <button class="nav-item" data-view="favorites"><i data-lucide="star"></i><span>Favourites</span><em id="count-fav">0</em></button>
+        <button class="nav-item" data-view="recent"><i data-lucide="clock-3"></i><span>Recently added</span></button>
+      </nav>
+      <div class="side-label collection-label">COLLECTIONS <button id="add-collection" title="Add collection"><i data-lucide="plus"></i></button></div>
+      <nav id="collections" class="nav collection-list"></nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-dot"></span><div><b>Private by design</b><small>Your library stays in this browser.</small></div></div>
+        <button class="nav-item" data-view="settings"><i data-lucide="settings-2"></i><span>Import & backup</span></button>
+        <div class="sidebar-foot">RAP VAULT <span>v0.1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><i data-lucide="audio-lines"></i></span><b>RAP<span>VAULT</span></b></div>
+        <div class="crumb"><span>LIBRARY</span><i data-lucide="chevron-right"></i><b id="crumb-current">All lyrics</b></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="quick-import" title="Import lyrics"><i data-lucide="file-up"></i></button>
+          <button class="btn btn-primary btn-small" id="new-song"><i data-lucide="plus"></i> New lyric</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="pulse"></span> YOUR CREATIVE ARCHIVE</div><h1 id="page-title">Your library<span class="accent">.</span></h1><p id="page-subtitle">Every bar, every draft, all in one place.</p></div>
+          <div class="header-stats"><div><b id="stat-songs">0</b><small>LYRICS</small></div><div><b id="stat-words">0</b><small>WORDS</small></div></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search titles, lyrics, tags..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="toolbar-right"><button class="select-btn" id="sort-btn"><i data-lucide="arrow-down-wide-narrow"></i><span>Recently added</span><i data-lucide="chevron-down"></i></button><button class="view-toggle active" title="Grid view"><i data-lucide="layout-grid"></i></button></div>
+        </div>
+
+        <div id="filter-chips" class="filter-chips"></div>
+        <div id="song-grid" class="song-grid"></div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-art"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><i data-lucide="mic-2"></i></div>
+          <div class="eyebrow">THE VAULT IS OPEN</div><h2>Your next classic starts here.</h2>
+          <p>Import your RapPad archive or add your first lyric.<br>Your writing stays private on this device.</p>
+          <div class="empty-actions"><button class="btn btn-primary" id="empty-import"><i data-lucide="file-up"></i> Import lyrics</button><button class="btn btn-quiet" id="empty-new">Write something</button></div>
+        </div>
+
+        <section id="settings-view" class="settings-view hidden">
+          <div class="section-heading"><div><div class="eyebrow">YOUR DATA, YOUR RULES</div><h2>Import & backup</h2><p>Bring your writing in. Keep a copy out. Nothing is uploaded.</p></div></div>
+          <div class="settings-grid">
+            <article class="setting-card featured"><div class="setting-icon"><i data-lucide="file-up"></i></div><h3>Import your archive</h3><p>Import TXT, Markdown, JSON, HTML or a ZIP containing supported files. Existing lyrics are checked for duplicates before adding.</p><button class="btn btn-primary" id="settings-import">Choose files <i data-lucide="arrow-up-right"></i></button></article>
+            <article class="setting-card"><div class="setting-icon"><i data-lucide="archive"></i></div><h3>Export everything</h3><p>Download a complete ZIP containing individual lyric files and a structured JSON backup.</p><button class="btn btn-secondary" id="export-zip">Download full ZIP <i data-lucide="download"></i></button></article>
+            <article class="setting-card"><div class="setting-icon"><i data-lucide="file-json"></i></div><h3>Structured backup</h3><p>Keep all titles, lyrics, tags, dates and source links in a portable JSON file.</p><button class="btn btn-secondary" id="export-json">Export JSON <i data-lucide="download"></i></button></article>
+            <article class="setting-card"><div class="setting-icon"><i data-lucide="file-text"></i></div><h3>Readable archive</h3><p>One clean Markdown document with every lyric, ready to read or move elsewhere.</p><button class="btn btn-secondary" id="export-md">Export Markdown <i data-lucide="download"></i></button></article>
+          </div>
+          <div class="notice"><i data-lucide="shield-check"></i><div><b>Local-first storage</b><p>Rap Vault stores your library in this browser's local storage. Clearing browser data can erase it, so download regular backups. This app does not connect to RapPad or upload your lyrics.</p></div></div>
+          <div id="import-report" class="import-report hidden"></div>
+        </section>
+      </section>
+      <footer class="main-foot"><span>MADE FOR THE LOVE OF THE CRAFT</span><span><i class="privacy-dot"></i> STORED LOCALLY · NO TRACKING</span></footer>
+    </main>
+  </div>
+
+  <input id="file-input" type="file" multiple accept=".txt,.md,.markdown,.json,.html,.htm,.zip,.csv" hidden>
+  <dialog id="song-dialog" class="dialog">
+    <form method="dialog" id="song-form">
+      <div class="dialog-head"><div><div class="eyebrow">THE WRITING ROOM</div><h2 id="dialog-title">New lyric</h2></div><button class="icon-btn" value="cancel" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <input type="hidden" id="song-id">
+      <label class="field-label">TITLE<input id="song-title" required maxlength="180" placeholder="Give this one a name..."></label>
+      <label class="field-label">LYRICS<textarea id="song-lyrics" required rows="13" placeholder="Start writing. Keep the line breaks."></textarea></label>
+      <div class="form-row"><label class="field-label">TAGS<input id="song-tags" placeholder="storytelling, freestyle, hook"></label><label class="field-label">COLLECTION<select id="song-collection"><option value="">Unsorted</option></select></label></div>
+      <label class="field-label">SOURCE URL <span class="optional">OPTIONAL</span><input id="song-source" type="url" placeholder="https://www.rappad.co/..."></label>
+      <div class="dialog-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button class="btn btn-primary" id="save-song" value="save">Save lyric <i data-lucide="check"></i></button></div>
+    </form>
+  </dialog>
+  <dialog id="preview-dialog" class="dialog preview-dialog">
+    <div class="preview-head"><div><div class="eyebrow">FROM YOUR VAULT</div><h2 id="preview-title"></h2><div id="preview-meta" class="preview-meta"></div></div><div class="preview-actions"><button class="icon-btn" id="preview-edit" title="Edit"><i data-lucide="pencil"></i></button><button class="icon-btn" id="preview-close" title="Close"><i data-lucide="x"></i></button></div></div>
+    <pre id="preview-lyrics" class="preview-lyrics"></pre>
+    <div class="preview-foot"><div id="preview-tags" class="tag-list"></div><button class="btn btn-secondary btn-small" id="copy-lyrics"><i data-lucide="copy"></i> Copy lyrics</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

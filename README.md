@@ -1,5 +1,16 @@
 # Rap Vault
 
+<div align="center">
+
+### [▶ Open the live app](https://main.rap-vault.pages.dev/)
+
+<img src="docs/screenshots/library.png" alt="Rap Vault lyric library" width="900">
+
+
+<img src="docs/screenshots/new-lyric.png" alt="Writing a new lyric" width="900">
+
+</div>
+
 A dark, local-first lyric library for importing, organising, searching, previewing and exporting your writing.
 
 ## Project structure
